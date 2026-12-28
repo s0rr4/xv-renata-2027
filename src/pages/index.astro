@@ -1,0 +1,304 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const basePath = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const mediaBase = `${basePath}media/`;
+const talaveraPattern = `url("${basePath}talavera.svg")`;
+
+const invitados: { nombre: string; color: string }[] = [
+  { nombre: "Verde salvia", color: "#a6aa8a" },
+  { nombre: "Verde olivo", color: "#777747" },
+  { nombre: "Rosa viejo", color: "#b47f84" },
+  { nombre: "Malva", color: "#9b8098" },
+  { nombre: "Chocolate", color: "#59463d" },
+  { nombre: "Café moka", color: "#927462" },
+  { nombre: "Topo", color: "#958a80" },
+  { nombre: "Gris humo", color: "#84888d" },
+];
+
+const recuerdos = [
+  { tipo: "foto", archivo: "IMG_20170507_145708.jpg", texto: "Una tarde bonita" },
+  { tipo: "foto", archivo: "IMG_20170416_182607.jpg", texto: "Pequeños grandes recuerdos" },
+  { tipo: "video", archivo: "VID_20210820_170415.mp4", poster: "IMG_20170120_185623.jpg", texto: "Un momento para guardar" },
+  { tipo: "foto", archivo: "IMG_20170510_180737.jpg", texto: "Siempre con una sonrisa" },
+  { tipo: "foto", archivo: "IMG_20170128_112512.jpg", texto: "Desde chiquita" },
+  { tipo: "video", archivo: "VID_20210903_204828.mp4", poster: "IMG_20170128_112512.jpg", texto: "Así se arma el recuerdo" },
+  { tipo: "video", archivo: "VID_20170426_133216.mp4", poster: "IMG_20170416_182607.jpg", texto: "Un pedacito de historia" },
+];
+---
+
+<BaseLayout>
+  <header class="hero" id="inicio">
+    <img class="hero-photo" src={`${mediaBase}IMG_20170507_145708.jpg`} alt="" fetchpriority="high" />
+    <div class="hero-shade"></div>
+    <div class="hero-tile" style={`--tile-pattern: ${talaveraPattern}`} aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="hero-kicker">Una noche de talavera bajo el sol del Egeo</p>
+      <div class="hero-ornament" aria-hidden="true">✿</div>
+      <h1 class="hero-title">Mis XV<br /><span class="hero-name">Renata Sinai</span></h1>
+      <p class="hero-date">Sábado · 11 de septiembre · 2027</p>
+      <p class="hero-time">De las 8:00 p. m. a la 1:00 a. m.</p>
+      <a class="pill-button" href="#confirmar">Acompáñame a celebrar <span aria-hidden="true">↗</span></a>
+    </div>
+    <a class="hero-scroll" href="#invitacion">Desliza para descubrir <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <main>
+    <section class="welcome section-pad center" id="invitacion">
+      <div class="section-wrap reveal mx-auto">
+        <svg class="welcome-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 5c4 12 7 15 27 27-20 12-23 15-27 27C28 47 25 44 5 32 25 20 28 17 32 5Z" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M32 17v8m0 14v8M17 32h8m14 0h8" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <p class="eyebrow">Con mucho cariño</p>
+        <h2 class="section-heading">Una noche para celebrar</h2>
+        <p class="welcome-quote">
+          Hay recuerdos que merecen una noche entera. Me haría muy feliz que me acompañaras
+          a celebrar mis XV entre talavera, flores, música y toda la magia de un verano junto al mar.
+        </p>
+        <p class="welcome-signature">Renata Sinai Ruiz Abundez</p>
+      </div>
+    </section>
+
+    <section class="event section-pad" id="detalles">
+      <div class="section-wrap mx-auto">
+        <div class="center reveal">
+          <p class="eyebrow">Aparta la fecha</p>
+          <h2 class="section-heading">Nos vemos al atardecer</h2>
+          <p class="section-copy">Una celebración inspirada en los azules de la talavera y las noches cálidas del Mediterráneo.</p>
+        </div>
+        <div class="event-grid">
+          <article class="event-card reveal">
+            <span class="event-icon" aria-hidden="true">✳</span>
+            <div>
+              <p class="event-label">La fecha</p>
+              <p class="event-value">Sábado 11 de septiembre, 2027</p>
+              <p class="event-note">La cuenta regresiva ya empezó.</p>
+            </div>
+          </article>
+          <article class="event-card reveal delay-1">
+            <span class="event-icon" aria-hidden="true">◷</span>
+            <div>
+              <p class="event-label">La fiesta</p>
+              <p class="event-value">8:00 p. m. — 1:00 a. m.</p>
+              <p class="event-note">Una noche para bailar y celebrar.</p>
+            </div>
+          </article>
+          <article class="event-card reveal delay-2">
+            <span class="event-icon" aria-hidden="true">⌖</span>
+            <div>
+              <p class="event-label">El lugar</p>
+              <p class="event-value">Muy pronto</p>
+              <p class="event-note">La ubicación se compartirá en cuanto esté confirmada.</p>
+              <span class="location-badge">Sede por anunciar</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="countdown section-pad center" aria-label="Cuenta regresiva para la fiesta">
+      <div class="section-wrap reveal mx-auto">
+        <p class="eyebrow">El verano ya se siente cerca</p>
+        <h2 class="section-heading">Nos separan...</h2>
+        <div class="countdown-grid" id="countdown" aria-live="off">
+          <div><span class="count-value" id="days">—</span><span class="count-label">Días</span></div>
+          <div><span class="count-value" id="hours">—</span><span class="count-label">Horas</span></div>
+          <div><span class="count-value" id="minutes">—</span><span class="count-label">Minutos</span></div>
+          <div><span class="count-value" id="seconds">—</span><span class="count-label">Segundos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="attire section-pad" id="vestimenta">
+      <div class="section-wrap mx-auto">
+        <div class="attire-panel reveal">
+          <div class="attire-tile">
+            <img class="attire-photo" src={`${mediaBase}IMG_20170510_180737.jpg`} alt="Renata de pequeña, uno de los recuerdos de la familia" loading="lazy" />
+            <span class="attire-stamp" aria-hidden="true">Noche<br />de verano</span>
+          </div>
+          <div class="attire-copy">
+            <p class="eyebrow">Código de vestimenta</p>
+            <h2 class="section-heading">Formal de noche</h2>
+            <p class="attire-description">
+              Elige un look elegante en alguno de estos tonos. La paleta está pensada para
+              acompañar la decoración de talavera sin competir con el vestido de Renata.
+            </p>
+            <ul class="palette" aria-label="Colores permitidos">
+              {invitados.map((tono) => (
+                <li class="palette-item">
+                  <span class="swatch" style={`--swatch: ${tono.color}`} aria-hidden="true"></span>
+                  <span>{tono.nombre}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="reserved"><strong>Reservados para Renata:</strong> azul (en todas sus tonalidades), blanco y champagne.</p>
+            <p class="avoid"><strong>Favor de evitar también:</strong> plateado, rojo y sus tonalidades intensas, fucsia, naranja intenso, neón y colores demasiado llamativos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="memories section-pad" id="recuerdos">
+      <div class="section-wrap mx-auto">
+        <div class="center reveal">
+          <p class="eyebrow">Un poquito de mi historia</p>
+          <h2 class="section-heading">Recuerdos al sol</h2>
+          <p class="section-copy">Una probadita de los momentos que nos trajeron hasta esta gran noche.</p>
+        </div>
+        <div class="memory-grid">
+          {recuerdos.map((recuerdo, index) => (
+            <figure class={`memory-card reveal ${index % 3 === 1 ? "delay-1" : ""}`}>
+              {recuerdo.tipo === "video" ? (
+                <>
+                  <video class="memory-media" controls preload="none" playsinline poster={`${mediaBase}${recuerdo.poster}`}>
+                    <source src={`${mediaBase}${recuerdo.archivo}`} type="video/mp4" />
+                    Tu navegador no puede reproducir este video.
+                  </video>
+                  <span class="video-badge" aria-hidden="true">▶</span>
+                </>
+              ) : (
+                <img class="memory-media" src={`${mediaBase}${recuerdo.archivo}`} alt={recuerdo.texto} loading="lazy" decoding="async" />
+              )}
+              <figcaption>{recuerdo.texto}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="gallery-note center">Un álbum familiar para compartir con cariño. Los videos se descargan únicamente cuando das play.</p>
+      </div>
+    </section>
+
+    <section class="rsvp section-pad center" id="confirmar">
+      <div class="section-wrap mx-auto">
+        <div class="rsvp-card reveal">
+          <p class="eyebrow">Tu compañía es el mejor regalo</p>
+          <h2 class="section-heading">¿Nos acompañas?</h2>
+          <p class="section-copy">Confírmanos para apartar tu lugar. Tu respuesta quedará en la lista de asistencia de la familia.</p>
+          <form class="rsvp-form" id="rsvp-form">
+            <label class="field" for="guest-name">Nombre de quien confirma
+              <input id="guest-name" name="name" autocomplete="name" maxlength="80" placeholder="Tu nombre" required />
+            </label>
+            <label class="field" for="guest-count">Personas que asistirán
+              <input id="guest-count" name="attendees" type="number" min="1" max="15" value="1" required />
+            </label>
+            <label class="honeypot" aria-hidden="true">Deja vacío
+              <input name="website" tabindex="-1" autocomplete="off" />
+            </label>
+            <button class="pill-button rsvp-submit" type="submit">Confirmar asistencia <span aria-hidden="true">↗</span></button>
+            <p class="rsvp-status" id="rsvp-status" role="status"></p>
+          </form>
+          <p class="rsvp-note">Solo usaremos estos datos para organizar la lista de asistencia.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Con cariño, Renata Sinai Ruiz Abundez</p>
+    <small>XV AÑOS · 11 DE SEPTIEMBRE DE 2027 · TALAVERA Y VERANO</small>
+  </footer>
+
+  <iframe class="hidden" name="rsvp-response" title="Confirmación de respuesta" aria-hidden="true"></iframe>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCmXpY0vsVLI1Ih5yROBDENhHUB5kGpwvhySWpKICw_hRZbsgG344onAEZN2V31DCRTg/exec";
+    const eventDate = new Date("2027-09-11T20:00:00-06:00").getTime();
+
+    const updateCountdown = () => {
+      const remaining = Math.max(0, eventDate - Date.now());
+      const units = {
+        days: Math.floor(remaining / 86_400_000),
+        hours: Math.floor((remaining % 86_400_000) / 3_600_000),
+        minutes: Math.floor((remaining % 3_600_000) / 60_000),
+        seconds: Math.floor((remaining % 60_000) / 1_000),
+      };
+      for (const [unit, value] of Object.entries(units)) {
+        const element = document.getElementById(unit);
+        if (element) element.textContent = String(value).padStart(2, "0");
+      }
+    };
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+
+    document.documentElement.classList.add("js");
+    const revealElements = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.12 });
+      revealElements.forEach((element) => revealObserver.observe(element));
+    } else {
+      revealElements.forEach((element) => element.classList.add("is-visible"));
+    }
+
+    const responseFrame = document.querySelector<HTMLIFrameElement>('iframe[name="rsvp-response"]');
+    const form = document.getElementById("rsvp-form");
+    const status = document.getElementById("rsvp-status");
+    if (!(form instanceof HTMLFormElement) || !(status instanceof HTMLElement) || !responseFrame) {
+      throw new Error("No se encontró el formulario de confirmación.");
+    }
+    let responseTimer;
+
+    window.addEventListener("message", (event) => {
+      if (event.source !== responseFrame.contentWindow || event.data?.type !== "rsvp-result") return;
+      window.clearTimeout(responseTimer);
+      status.dataset.state = event.data.ok ? "success" : "error";
+      status.textContent = event.data.ok
+        ? "¡Listo! Tu confirmación quedó registrada. Gracias por acompañarnos."
+        : "No se pudo guardar tu respuesta. Inténtalo de nuevo o avísale a la familia.";
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (submit) submit.disabled = false;
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      status.removeAttribute("data-state");
+
+      if (!APPS_SCRIPT_URL.startsWith("https://script.google.com/macros/s/")) {
+        status.dataset.state = "error";
+        status.textContent = "Estamos terminando de conectar la lista de asistencia. Pronto podrás confirmar aquí.";
+        return;
+      }
+
+      const formData = new FormData(form);
+      const payload = {
+        name: String(formData.get("name") ?? "").trim(),
+        attendees: Number(formData.get("attendees")),
+        website: String(formData.get("website") ?? ""),
+      };
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (!submit) throw new Error("No se encontró el botón para confirmar.");
+      submit.disabled = true;
+      status.textContent = "Enviando tu confirmación…";
+
+      const transport = document.createElement("form");
+      transport.method = "POST";
+      transport.action = APPS_SCRIPT_URL;
+      transport.target = "rsvp-response";
+      const data = document.createElement("input");
+      data.type = "hidden";
+      data.name = "payload";
+      data.value = JSON.stringify(payload);
+      transport.append(data);
+      document.body.append(transport);
+
+      responseTimer = window.setTimeout(() => {
+        submit.disabled = false;
+        status.dataset.state = "error";
+        status.textContent = "No pude verificar el envío. Revisa tu conexión e inténtalo otra vez.";
+      }, 15_000);
+
+      transport.submit();
+      transport.remove();
+    });
+  </script>
+</BaseLayout>
