@@ -173,7 +173,13 @@ a { color: inherit; }
 .site-footer p { margin: 0; font: italic 1rem var(--font-display); }
 .site-footer small { display: block; margin-top: 8px; color: #aebfc2; font-size: .58rem; letter-spacing: .15em; }
 
-.music-widget { position: fixed; z-index: 20; right: 22px; bottom: max(22px, env(safe-area-inset-bottom)); }
+.music-widget {
+  --music-bottom-gap: max(22px, env(safe-area-inset-bottom));
+  position: fixed;
+  z-index: 20;
+  right: 22px;
+  bottom: calc(var(--music-bottom-gap) + var(--footer-lift, 0px));
+}
 .music-toggle {
   display: flex;
   min-height: 68px;
@@ -236,7 +242,7 @@ a { color: inherit; }
   .hero-copy { padding-block: 74px 90px; }
   .hero-title { font-size: clamp(3rem, 12vw, 5.2rem); }
   .hero-tile { inset: 11px; }
-  .music-widget { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .music-widget { --music-bottom-gap: max(12px, env(safe-area-inset-bottom)); right: 12px; }
   .music-toggle { min-height: 60px; gap: 9px; padding-right: 11px; }
   .vinyl-disc { width: 44px; flex-basis: 44px; }
   .vinyl-disc::before { inset: 13px; }

@@ -261,17 +261,14 @@ const recuerdos = [
     if (!(form instanceof HTMLFormElement) || !(status instanceof HTMLElement) || !responseFrame) {
       throw new Error("No se encontró el formulario de confirmación.");
     }
-    let responseTimer;
-
     window.addEventListener("message", (event) => {
       if (event.source !== responseFrame.contentWindow || event.data?.type !== "rsvp-result") return;
-      window.clearTimeout(responseTimer);
       status.dataset.state = event.data.ok ? "success" : "error";
       status.textContent = event.data.ok
-        ? "¡Listo! Tu confirmación quedó registrada. Gracias por acompañarnos."
-        : "No se pudo guardar tu respuesta. Inténtalo de nuevo o avísale a la familia.";
+        ? "¡Enviado! Gracias por confirmar."
+        : "No se pudo enviar tu respuesta. Inténtalo de nuevo o avísale a la familia.";
       const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-      if (submit) submit.disabled = false;
+      if (!event.data.ok && submit) submit.disabled = false;
     });
 
     form.addEventListener("submit", (event) => {
@@ -305,15 +302,10 @@ const recuerdos = [
       data.value = JSON.stringify(payload);
       transport.append(data);
       document.body.append(transport);
-
-      responseTimer = window.setTimeout(() => {
-        submit.disabled = false;
-        status.dataset.state = "error";
-        status.textContent = "No pude verificar el envío. Revisa tu conexión e inténtalo otra vez.";
-      }, 15_000);
-
       transport.submit();
       transport.remove();
+      status.dataset.state = "success";
+      status.textContent = "¡Enviado! Gracias por confirmar.";
     });
 
     const music = document.getElementById("party-music");
@@ -354,5 +346,34 @@ const recuerdos = [
         music.pause();
       }
     });
+
+    const footer = document.querySelector(".site-footer");
+    const musicWidget = document.querySelector(".music-widget");
+    if (!(footer instanceof HTMLElement) || !(musicWidget instanceof HTMLElement)) {
+      throw new Error("No se encontró el pie de página o el reproductor de música.");
+    }
+
+    const repositionMusicWidget = () => {
+      musicWidget.style.removeProperty("--footer-lift");
+      const widgetBounds = musicWidget.getBoundingClientRect();
+      const footerBounds = footer.getBoundingClientRect();
+      if (widgetBounds.bottom > footerBounds.top && widgetBounds.top < footerBounds.bottom) {
+        const lift = widgetBounds.bottom - footerBounds.top + 12;
+        musicWidget.style.setProperty("--footer-lift", `${lift}px`);
+      }
+    };
+
+    let positionFrame = 0;
+    const scheduleMusicPosition = () => {
+      if (positionFrame) return;
+      positionFrame = window.requestAnimationFrame(() => {
+        positionFrame = 0;
+        repositionMusicWidget();
+      });
+    };
+
+    window.addEventListener("scroll", scheduleMusicPosition, { passive: true });
+    window.addEventListener("resize", scheduleMusicPosition);
+    repositionMusicWidget();
   </script>
 </BaseLayout>
