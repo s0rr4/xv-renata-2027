@@ -201,6 +201,21 @@ const recuerdos = [
     <small>XV AÑOS · 11 DE SEPTIEMBRE DE 2027 · TALAVERA Y VERANO</small>
   </footer>
 
+  <div class="music-widget">
+    <button class="music-toggle" id="music-toggle" type="button" aria-label="Reproducir la música" aria-pressed="false">
+      <span class="vinyl-disc" aria-hidden="true"></span>
+      <span class="music-copy" aria-hidden="true">
+        <span class="music-title">Noche de verano</span>
+        <span class="music-action" id="music-action">Toca para escuchar</span>
+      </span>
+      <span class="music-icon" id="music-icon" aria-hidden="true">▶</span>
+    </button>
+    <audio id="party-music" preload="none" loop>
+      <source src={`${mediaBase}musica.ogg`} type="audio/ogg" />
+    </audio>
+    <p class="sr-only" id="music-status" role="status" aria-live="polite"></p>
+  </div>
+
   <iframe class="hidden" name="rsvp-response" title="Confirmación de respuesta" aria-hidden="true"></iframe>
 
   <script>
@@ -299,6 +314,45 @@ const recuerdos = [
 
       transport.submit();
       transport.remove();
+    });
+
+    const music = document.getElementById("party-music");
+    const musicToggle = document.getElementById("music-toggle");
+    const musicAction = document.getElementById("music-action");
+    const musicIcon = document.getElementById("music-icon");
+    const musicStatus = document.getElementById("music-status");
+    if (
+      !(music instanceof HTMLAudioElement) ||
+      !(musicToggle instanceof HTMLButtonElement) ||
+      !(musicAction instanceof HTMLElement) ||
+      !(musicIcon instanceof HTMLElement) ||
+      !(musicStatus instanceof HTMLElement)
+    ) {
+      throw new Error("No se encontró el reproductor de música.");
+    }
+
+    const updateMusicControls = (playing) => {
+      musicToggle.classList.toggle("is-playing", playing);
+      musicToggle.setAttribute("aria-pressed", String(playing));
+      musicToggle.setAttribute("aria-label", playing ? "Pausar la música" : "Reproducir la música");
+      musicAction.textContent = playing ? "Toca para pausar" : "Toca para escuchar";
+      musicIcon.textContent = playing ? "Ⅱ" : "▶";
+    };
+
+    music.addEventListener("play", () => {
+      musicStatus.textContent = "";
+      updateMusicControls(true);
+    });
+    music.addEventListener("pause", () => updateMusicControls(false));
+    musicToggle.addEventListener("click", () => {
+      musicStatus.textContent = "";
+      if (music.paused) {
+        music.play().catch(() => {
+          musicStatus.textContent = "No se pudo reproducir la música. Inténtalo de nuevo.";
+        });
+      } else {
+        music.pause();
+      }
     });
   </script>
 </BaseLayout>
